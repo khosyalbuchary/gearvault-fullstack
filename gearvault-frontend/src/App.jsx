@@ -1,122 +1,72 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Header from './components/Header';
+import GearSummary from './components/GearSummary';
+import GearForm from './components/GearForm';
+import GearList from './components/GearList';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [gears, setGears] = useState([
+    {
+      id: 1,
+      itemName: 'Keychron K2 Pro Mechanical',
+      brand: 'Keychron',
+      category: 'Keyboard',
+      price: 1450000,
+      status: 'Dimiliki',
+    },
+    {
+      id: 2,
+      itemName: 'WH-1000XM5 Wireless',
+      brand: 'Sony',
+      category: 'Audio',
+      price: 4200000,
+      status: 'Dimiliki',
+    },
+    {
+      id: 3,
+      itemName: 'Air Jordan 1 Low OG',
+      brand: 'Nike',
+      category: 'Sneakers',
+      price: 2199000,
+      status: 'Wishlist',
+    },
+  ]);
+
+  const handleAddGear = (newGear) => {
+    setGears([newGear, ...gears]);
+  };
+
+  const handleDeleteGear = (id) => {
+    setGears(gears.filter((item) => item.id !== id));
+  };
+
+  const handleToggleStatus = (id) => {
+    setGears(
+      gears.map((item) =>
+        item.id === id
+          ? { ...item, status: item.status === 'Dimiliki' ? 'Wishlist' : 'Dimiliki' }
+          : item
+      )
+    );
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="min-h-screen flex flex-col bg-stone-100 text-zinc-900">
+      <Header subtitle="Kurasi Koleksi Tech Gear & Sneakers Pribadi" />
 
-      <div className="ticks"></div>
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+        <GearSummary gears={gears} />
+        <GearForm onAddGear={handleAddGear} />
+        <GearList
+          gears={gears}
+          onDeleteGear={handleDeleteGear}
+          onToggleStatus={handleToggleStatus}
+        />
+      </main>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      <footer className="bg-white border-t border-zinc-200 py-5 text-center text-xs text-zinc-500">
+        &copy; 2026 GearVault &mdash; Built with React &amp; Tailwind CSS
+      </footer>
+    </div>
+  );
 }
-
-export default App
