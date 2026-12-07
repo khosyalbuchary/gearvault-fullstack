@@ -1,3 +1,4 @@
+import { Type } from 'class-transformer';
 import { IsNotEmpty, IsNumber, IsString, Min } from 'class-validator';
 
 export class CreateGearDto {
@@ -17,7 +18,8 @@ export class CreateGearDto {
   @IsNotEmpty({ message: 'Kondisi wajib diisi' })
   condition: string;
 
-  @IsNumber()
+  @Type(() => Number)
+  @IsNumber({}, { message: 'Harga harus berupa angka' })
   @Min(0, { message: 'Harga tidak boleh negatif' })
   price: number;
 }

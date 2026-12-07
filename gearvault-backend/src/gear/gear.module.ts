@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
-import { GearService } from './gear.service';
 import { GearController } from './gear.controller';
+import { GearService } from './gear.service';
 
 @Module({
   controllers: [GearController],
