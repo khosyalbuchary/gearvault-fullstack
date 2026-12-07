@@ -1,5 +1,5 @@
 export default function GearCard({ gear, onDeleteGear, onToggleStatus }) {
-  const isOwned = gear.status === 'Dimiliki';
+  const isMint = gear.condition === 'Mint' || gear.condition === 'New';
 
   return (
     <div className="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
@@ -10,20 +10,20 @@ export default function GearCard({ gear, onDeleteGear, onToggleStatus }) {
           </span>
           <button
             type="button"
-            onClick={() => onToggleStatus(gear.id)}
-            title="Klik untuk ubah status"
+            onClick={() => onToggleStatus(gear)}
+            title="Klik untuk ubah kondisi"
             className={`px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition ${
-              isOwned
+              isMint
                 ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                 : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
             }`}
           >
-            {gear.status}
+            {gear.condition}
           </button>
         </div>
 
-        <h3 className="text-base font-bold text-zinc-900 leading-snug">{gear.itemName}</h3>
-        <p className="text-xs text-zinc-500 mt-0.5">{gear.brand}</p>
+        <h3 className="text-base font-bold text-zinc-900 leading-snug">{gear.name}</h3>
+        <p className="text-xs text-zinc-500 mt-0.5">SN: {gear.serialNumber}</p>
       </div>
 
       <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">

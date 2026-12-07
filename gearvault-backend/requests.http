@@ -1,0 +1,34 @@
+### 1. Ambil semua gear
+GET http://localhost:3000/gear
+
+### 2. Tambah gear baru
+POST http://localhost:3000/gear
+Content-Type: application/json
+
+{
+  "name": "Shure SM7B",
+  "category": "Audio",
+  "serialNumber": "SN-SM7B-003",
+  "condition": "New",
+  "price": 6200000
+}
+
+### 3. Uji validasi gagal (400 Bad Request)
+POST http://localhost:3000/gear
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": -500
+}
+
+### 4. Update gear ID 1
+PATCH http://localhost:3000/gear/1
+Content-Type: application/json
+
+{
+  "condition": "Used - Very Good"
+}
+
+### 5. Hapus gear ID 2
+DELETE http://localhost:3000/gear/2
