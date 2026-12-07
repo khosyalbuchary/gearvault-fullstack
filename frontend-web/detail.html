@@ -4,34 +4,49 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Detail Gear — GearVault</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>GearVault — Detail Item</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Daftar Gear</a></li>
-        <li><a href="tambah.html">Tambah Gear</a></li>
-        <li><a href="detail.html">Detail Gear</a></li>
-      </ul>
-    </nav>
+  <header class="navbar">
+    <div class="container nav-content">
+      <h1 class="brand">Gear<span>Vault</span></h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Daftar Gear</a></li>
+          <li><a href="tambah.html">Tambah Gear</a></li>
+          <li><a href="detail.html" class="active">Detail Gear</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <article>
-      <h2>Keychron K2 Pro Mechanical Keyboard</h2>
-      <img src="https://placehold.co/320x200?text=Keychron+K2+Pro" alt="Foto keyboard mekanikal Keychron K2 Pro warna abu-abu gelap dengan keycaps PBT">
-      <p><strong>Brand:</strong> Keychron</p>
-      <p><strong>Kategori:</strong> Keyboard</p>
-      <p><strong>Harga:</strong> Rp 1.450.000</p>
-      <p><strong>Status:</strong> Dimiliki</p>
-      <p><strong>Spesifikasi &amp; Catatan:</strong> Layout 75% wireless Bluetooth &amp; USB-C, QMK/VIA support, Red Linear Switch, hot-swappable.</p>
-      <p><a href="index.html">&larr; Kembali ke Daftar Gear</a></p>
+  <main class="container">
+    <article class="card detail-card">
+      <div class="detail-image">
+        <img src="https://placehold.co/420x280/18181b/f4f4f5?text=Keychron+K2+Pro" alt="Foto keyboard mekanikal Keychron K2 Pro warna abu-abu gelap dengan keycaps PBT">
+      </div>
+      <div class="detail-info">
+        <div class="detail-badges">
+          <span class="tag">Keyboard</span>
+          <span class="badge badge-owned">Dimiliki</span>
+        </div>
+        <h2>Keychron K2 Pro Mechanical</h2>
+        <p class="price-highlight">Rp 1.450.000</p>
+
+        <div class="spec-box">
+          <p><strong>Brand:</strong> Keychron</p>
+          <p><strong>Spesifikasi &amp; Catatan:</strong> Layout 75% wireless Bluetooth 5.1 &amp; USB-C, QMK/VIA support, Red Linear Switch, hot-swappable PCB dengan peredam silikon.</p>
+        </div>
+
+        <a href="index.html" class="btn btn-outline">&larr; Kembali ke Daftar Gear</a>
+      </div>
     </article>
   </main>
 
   <footer>
-    <p>&copy; 2026 GearVault — Tugas Pemrograman Web</p>
+    <div class="container">
+      <p>&copy; 2026 GearVault &mdash; Curated Personal Inventory</p>
+    </div>
   </footer>
 </body>
 </html>

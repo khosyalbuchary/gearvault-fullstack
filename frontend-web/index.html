@@ -4,71 +4,83 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GearVault — Manajemen Koleksi Tech Gear &amp; Sneakers</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>GearVault — Koleksi Tech Gear &amp; Sneakers</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Daftar Gear</a></li>
-        <li><a href="tambah.html">Tambah Gear</a></li>
-        <li><a href="detail.html">Detail Gear</a></li>
-      </ul>
-    </nav>
+  <header class="navbar">
+    <div class="container nav-content">
+      <h1 class="brand">Gear<span>Vault</span></h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Daftar Gear</a></li>
+          <li><a href="tambah.html">Tambah Gear</a></li>
+          <li><a href="detail.html">Detail Gear</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Inventaris &amp; Wishlist Gear</h2>
-      <p>Catat dan pantau koleksi gadget, peripheral setup, maupun sneakers favoritmu.</p>
+  <main class="container">
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>Inventaris &amp; Wishlist Gear</h2>
+          <p class="subtitle">Kurasi koleksi gadget, peripheral setup, dan sneakers pilihanmu secara rapi.</p>
+        </div>
+        <a href="tambah.html" class="btn btn-primary">+ Tambah Item</a>
+      </div>
 
-      <table border="1">
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>Nama Gear</th>
-            <th>Brand</th>
-            <th>Kategori</th>
-            <th>Harga (Rp)</th>
-            <th>Status</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>1</td>
-            <td>Keychron K2 Pro Mechanical</td>
-            <td>Keychron</td>
-            <td>Keyboard</td>
-            <td>1.450.000</td>
-            <td>Dimiliki</td>
-            <td><a href="detail.html">Lihat Detail</a></td>
-          </tr>
-          <tr>
-            <td>2</td>
-            <td>WH-1000XM5 Wireless</td>
-            <td>Sony</td>
-            <td>Audio</td>
-            <td>4.200.000</td>
-            <td>Dimiliki</td>
-            <td><a href="detail.html">Lihat Detail</a></td>
-          </tr>
-          <tr>
-            <td>3</td>
-            <td>Air Jordan 1 Low OG</td>
-            <td>Nike</td>
-            <td>Sneakers</td>
-            <td>2.199.000</td>
-            <td>Wishlist</td>
-            <td><a href="detail.html">Lihat Detail</a></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Gear</th>
+              <th>Brand</th>
+              <th>Kategori</th>
+              <th>Harga (Rp)</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><strong>Keychron K2 Pro Mechanical</strong></td>
+              <td>Keychron</td>
+              <td><span class="tag">Keyboard</span></td>
+              <td>1.450.000</td>
+              <td><span class="badge badge-owned">Dimiliki</span></td>
+              <td><a href="detail.html" class="btn btn-outline">Detail</a></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><strong>WH-1000XM5 Wireless</strong></td>
+              <td>Sony</td>
+              <td><span class="tag">Audio</span></td>
+              <td>4.200.000</td>
+              <td><span class="badge badge-owned">Dimiliki</span></td>
+              <td><a href="detail.html" class="btn btn-outline">Detail</a></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><strong>Air Jordan 1 Low OG</strong></td>
+              <td>Nike</td>
+              <td><span class="tag">Sneakers</span></td>
+              <td>2.199.000</td>
+              <td><span class="badge badge-wishlist">Wishlist</span></td>
+              <td><a href="detail.html" class="btn btn-outline">Detail</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 GearVault — Tugas Pemrograman Web</p>
+    <div class="container">
+      <p>&copy; 2026 GearVault &mdash; Curated Personal Inventory</p>
+    </div>
   </footer>
 </body>
 </html>

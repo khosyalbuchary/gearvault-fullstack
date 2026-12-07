@@ -4,76 +4,84 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tambah Gear — GearVault</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>GearVault — Tambah Item Baru</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html">Daftar Gear</a></li>
-        <li><a href="tambah.html">Tambah Gear</a></li>
-        <li><a href="detail.html">Detail Gear</a></li>
-      </ul>
-    </nav>
+  <header class="navbar">
+    <div class="container nav-content">
+      <h1 class="brand">Gear<span>Vault</span></h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html">Daftar Gear</a></li>
+          <li><a href="tambah.html" class="active">Tambah Gear</a></li>
+          <li><a href="detail.html">Detail Gear</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Form Input Koleksi Gear</h2>
-      <form action="index.html" method="get">
-        <div>
-          <label for="itemName">Nama Gear:</label><br>
+  <main class="container">
+    <section class="card form-card">
+      <h2>Tambah Item Koleksi</h2>
+      <p class="subtitle">Lengkapi detail spesifikasi item baru ke dalam katalog pribadimu.</p>
+
+      <form action="index.html" method="get" class="form-grid">
+        <div class="form-group">
+          <label for="itemName">Nama Gear</label>
           <input type="text" id="itemName" name="itemName" placeholder="Contoh: Logitech MX Master 3S" required>
         </div>
-        <br>
 
-        <div>
-          <label for="brand">Brand:</label><br>
-          <input type="text" id="brand" name="brand" placeholder="Contoh: Logitech" required>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="brand">Brand</label>
+            <input type="text" id="brand" name="brand" placeholder="Contoh: Logitech" required>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Kategori</label>
+            <select id="category" name="category" required>
+              <option value="">-- Pilih Kategori --</option>
+              <option value="Keyboard">Keyboard</option>
+              <option value="Audio">Audio</option>
+              <option value="Mouse">Mouse</option>
+              <option value="Sneakers">Sneakers</option>
+              <option value="Monitor">Monitor</option>
+            </select>
+          </div>
         </div>
-        <br>
 
-        <div>
-          <label for="category">Kategori:</label><br>
-          <select id="category" name="category" required>
-            <option value="">-- Pilih Kategori --</option>
-            <option value="Keyboard">Keyboard</option>
-            <option value="Audio">Audio</option>
-            <option value="Mouse">Mouse</option>
-            <option value="Sneakers">Sneakers</option>
-            <option value="Monitor">Monitor</option>
-          </select>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="price">Harga (Rp)</label>
+            <input type="number" id="price" name="price" min="0" placeholder="1500000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status Kepemilikan</label>
+            <select id="status" name="status" required>
+              <option value="Dimiliki">Dimiliki</option>
+              <option value="Wishlist">Wishlist</option>
+            </select>
+          </div>
         </div>
-        <br>
 
-        <div>
-          <label for="price">Harga (Rp):</label><br>
-          <input type="number" id="price" name="price" min="0" placeholder="1500000" required>
+        <div class="form-group">
+          <label for="notes">Catatan / Spesifikasi</label>
+          <textarea id="notes" name="notes" rows="4" placeholder="Tulis warna, switch, ukuran, atau kondisi barang..."></textarea>
         </div>
-        <br>
 
-        <div>
-          <label for="status">Status Kepemilikan:</label><br>
-          <select id="status" name="status" required>
-            <option value="Dimiliki">Dimiliki</option>
-            <option value="Wishlist">Wishlist</option>
-          </select>
+        <div class="form-actions">
+          <a href="index.html" class="btn btn-outline">Batal</a>
+          <button type="submit" class="btn btn-primary">Simpan Gear</button>
         </div>
-        <br>
-
-        <div>
-          <label for="notes">Catatan / Spesifikasi:</label><br>
-          <textarea id="notes" name="notes" rows="4" cols="40" placeholder="Tulis warna, switch, ukuran, atau kondisi barang..."></textarea>
-        </div>
-        <br>
-
-        <button type="submit">Simpan Gear</button>
       </form>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 GearVault — Tugas Pemrograman Web</p>
+    <div class="container">
+      <p>&copy; 2026 GearVault &mdash; Curated Personal Inventory</p>
+    </div>
   </footer>
 </body>
 </html>
