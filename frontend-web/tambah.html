@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Gear — GearVault</title>
+</head>
+<body>
+  <header>
+    <h1>GearVault — Tambah Item Baru</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Daftar Gear</a></li>
+        <li><a href="tambah.html">Tambah Gear</a></li>
+        <li><a href="detail.html">Detail Gear</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Form Input Koleksi Gear</h2>
+      <form action="index.html" method="get">
+        <div>
+          <label for="itemName">Nama Gear:</label><br>
+          <input type="text" id="itemName" name="itemName" placeholder="Contoh: Logitech MX Master 3S" required>
+        </div>
+        <br>
+
+        <div>
+          <label for="brand">Brand:</label><br>
+          <input type="text" id="brand" name="brand" placeholder="Contoh: Logitech" required>
+        </div>
+        <br>
+
+        <div>
+          <label for="category">Kategori:</label><br>
+          <select id="category" name="category" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="Keyboard">Keyboard</option>
+            <option value="Audio">Audio</option>
+            <option value="Mouse">Mouse</option>
+            <option value="Sneakers">Sneakers</option>
+            <option value="Monitor">Monitor</option>
+          </select>
+        </div>
+        <br>
+
+        <div>
+          <label for="price">Harga (Rp):</label><br>
+          <input type="number" id="price" name="price" min="0" placeholder="1500000" required>
+        </div>
+        <br>
+
+        <div>
+          <label for="status">Status Kepemilikan:</label><br>
+          <select id="status" name="status" required>
+            <option value="Dimiliki">Dimiliki</option>
+            <option value="Wishlist">Wishlist</option>
+          </select>
+        </div>
+        <br>
+
+        <div>
+          <label for="notes">Catatan / Spesifikasi:</label><br>
+          <textarea id="notes" name="notes" rows="4" cols="40" placeholder="Tulis warna, switch, ukuran, atau kondisi barang..."></textarea>
+        </div>
+        <br>
+
+        <button type="submit">Simpan Gear</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 GearVault — Tugas Pemrograman Web</p>
+  </footer>
+</body>
+</html>
