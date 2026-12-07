@@ -3,73 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GearVault — Manajemen Koleksi Tech Gear &amp; Sneakers</title>
-  <link rel="stylesheet" href="style.css">
+  <title>GearVault — Dashboard Koleksi Tech Gear &amp; Sneakers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+  </style>
 </head>
-<body>
-  <header class="navbar">
-    <div class="container nav-content">
-      <h1 class="brand">Gear<span>Vault</span></h1>
+<body class="bg-stone-100 text-zinc-900 min-h-screen flex flex-col">
+
+  <!-- Navbar Responsif -->
+  <header class="bg-white/90 backdrop-blur border-b border-zinc-200 sticky top-0 z-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <a href="index.html" class="text-xl font-bold tracking-tight text-zinc-900">
+        Gear<span class="text-amber-700">Vault</span>
+      </a>
       <nav>
-        <ul class="nav-links">
-          <li><a href="index.html" class="active">Daftar Gear</a></li>
-          <li><a href="tambah.html">Tambah Gear</a></li>
-          <li><a href="detail.html">Detail Gear</a></li>
+        <ul class="flex items-center gap-2 text-sm font-medium">
+          <li><a href="index.html" class="px-3.5 py-2 rounded-lg bg-zinc-900 text-white">Dashboard &amp; Daftar</a></li>
+          <li><a href="tambah.html" class="px-3.5 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">Tambah Gear</a></li>
+          <li><a href="detail.html" class="px-3.5 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 transition">Detail Gear</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="card">
-      <div class="section-header">
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-6">
+
+    <!-- Grid Ringkasan Dashboard -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Total Item</p>
+        <p class="text-2xl font-bold text-zinc-900 mt-1">3 Gear</p>
+      </div>
+      <div class="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Dimiliki</p>
+        <p class="text-2xl font-bold text-emerald-700 mt-1">2 Item</p>
+      </div>
+      <div class="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Wishlist</p>
+        <p class="text-2xl font-bold text-amber-700 mt-1">1 Item</p>
+      </div>
+      <div class="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Nilai Koleksi</p>
+        <p class="text-2xl font-bold text-zinc-900 mt-1">Rp 5,65 Jt</p>
+      </div>
+    </section>
+
+    <!-- Tabel Daftar Koleksi -->
+    <section class="bg-white border border-zinc-200/80 rounded-2xl p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h2>Inventaris &amp; Wishlist Gear</h2>
-          <p class="subtitle">Kurasi koleksi gadget, peripheral setup, dan sneakers pilihanmu secara rapi.</p>
+          <h1 class="text-xl font-bold tracking-tight">Inventaris &amp; Wishlist Gear</h1>
+          <p class="text-sm text-zinc-500 mt-0.5">Kurasi gadget, peripheral setup, dan sneakers pribadimu.</p>
         </div>
-        <a href="tambah.html" class="btn btn-primary">+ Tambah Item</a>
+        <a href="tambah.html" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-700 transition shadow-sm">
+          + Tambah Item Baru
+        </a>
       </div>
 
-      <div class="table-wrapper">
-        <table>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
           <thead>
-            <tr>
-              <th>No</th>
-              <th>Nama Gear</th>
-              <th>Brand</th>
-              <th>Kategori</th>
-              <th>Harga (Rp)</th>
-              <th>Status</th>
-              <th>Aksi</th>
+            <tr class="border-b border-zinc-200 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              <th class="py-3 px-4">No</th>
+              <th class="py-3 px-4">Nama Gear</th>
+              <th class="py-3 px-4">Brand</th>
+              <th class="py-3 px-4">Kategori</th>
+              <th class="py-3 px-4">Harga (Rp)</th>
+              <th class="py-3 px-4">Status</th>
+              <th class="py-3 px-4 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td><strong>Keychron K2 Pro Mechanical</strong></td>
-              <td>Keychron</td>
-              <td><span class="tag">Keyboard</span></td>
-              <td>1.450.000</td>
-              <td><span class="badge badge-owned">Dimiliki</span></td>
-              <td><a href="detail.html" class="btn btn-outline">Detail</a></td>
+          <tbody class="divide-y divide-zinc-100 text-sm">
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-3.5 px-4 text-zinc-500">1</td>
+              <td class="py-3.5 px-4 font-semibold text-zinc-900">Keychron K2 Pro Mechanical</td>
+              <td class="py-3.5 px-4 text-zinc-600">Keychron</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-xs font-semibold">Keyboard</span></td>
+              <td class="py-3.5 px-4 font-medium">1.450.000</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Dimiliki</span></td>
+              <td class="py-3.5 px-4 text-right"><a href="detail.html" class="px-3 py-1.5 rounded-lg border border-zinc-200 text-xs font-semibold hover:bg-zinc-100 transition">Detail</a></td>
             </tr>
-            <tr>
-              <td>2</td>
-              <td><strong>WH-1000XM5 Wireless</strong></td>
-              <td>Sony</td>
-              <td><span class="tag">Audio</span></td>
-              <td>4.200.000</td>
-              <td><span class="badge badge-owned">Dimiliki</span></td>
-              <td><a href="detail.html" class="btn btn-outline">Detail</a></td>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-3.5 px-4 text-zinc-500">2</td>
+              <td class="py-3.5 px-4 font-semibold text-zinc-900">WH-1000XM5 Wireless</td>
+              <td class="py-3.5 px-4 text-zinc-600">Sony</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-xs font-semibold">Audio</span></td>
+              <td class="py-3.5 px-4 font-medium">4.200.000</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Dimiliki</span></td>
+              <td class="py-3.5 px-4 text-right"><a href="detail.html" class="px-3 py-1.5 rounded-lg border border-zinc-200 text-xs font-semibold hover:bg-zinc-100 transition">Detail</a></td>
             </tr>
-            <tr>
-              <td>3</td>
-              <td><strong>Air Jordan 1 Low OG</strong></td>
-              <td>Nike</td>
-              <td><span class="tag">Sneakers</span></td>
-              <td>2.199.000</td>
-              <td><span class="badge badge-wishlist">Wishlist</span></td>
-              <td><a href="detail.html" class="btn btn-outline">Detail</a></td>
+            <tr class="hover:bg-stone-50 transition">
+              <td class="py-3.5 px-4 text-zinc-500">3</td>
+              <td class="py-3.5 px-4 font-semibold text-zinc-900">Air Jordan 1 Low OG</td>
+              <td class="py-3.5 px-4 text-zinc-600">Nike</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-xs font-semibold">Sneakers</span></td>
+              <td class="py-3.5 px-4 font-medium">2.199.000</td>
+              <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-semibold">Wishlist</span></td>
+              <td class="py-3.5 px-4 text-right"><a href="detail.html" class="px-3 py-1.5 rounded-lg border border-zinc-200 text-xs font-semibold hover:bg-zinc-100 transition">Detail</a></td>
             </tr>
           </tbody>
         </table>
@@ -77,10 +109,8 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <p>&copy; 2026 GearVault &mdash; Curated Personal Inventory</p>
-    </div>
+  <footer class="bg-white border-t border-zinc-200 py-5 text-center text-xs text-zinc-500">
+    &copy; 2026 GearVault &mdash; Curated Personal Inventory (Tailwind CSS)
   </footer>
 </body>
 </html>
