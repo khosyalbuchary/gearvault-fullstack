@@ -1,103 +1,122 @@
 import { useState } from 'react';
 
-export default function GearForm({ onAddGear }) {
+export default function GearForm({ onAdd }) {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('Camera');
   const [serialNumber, setSerialNumber] = useState('');
-  const [condition, setCondition] = useState('Mint');
   const [price, setPrice] = useState('');
+  const [condition, setCondition] = useState('Mint');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !serialNumber.trim() || Number(price) < 0) return;
+    if (!name.trim() || !serialNumber.trim() || !price) return;
 
-    onAddGear({
+    await onAdd({
       name: name.trim(),
       category,
       serialNumber: serialNumber.trim(),
-      condition,
       price: Number(price),
+      condition,
     });
 
     setName('');
     setSerialNumber('');
     setPrice('');
+    setCondition('Mint');
   };
 
   return (
-    <section className="bg-white border border-zinc-200/80 rounded-2xl p-6 shadow-sm">
+    <section className="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 shadow-sm">
       <div className="mb-4">
-        <h2 className="text-lg font-bold tracking-tight text-zinc-900">Tambah Koleksi Gear</h2>
-        <p className="text-xs text-zinc-500">Data akan dikirim langsung ke REST API NestJS.</p>
+        <h2 className="text-base sm:text-lg font-semibold text-slate-900">
+          Tambah Koleksi Gear
+        </h2>
+        <p className="text-xs sm:text-sm text-slate-500">
+          Data akan dikirim langsung ke REST API NestJS.
+        </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
-        <div>
-          <label className="block text-xs font-semibold text-zinc-700 mb-1">Nama Gear</label>
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end"
+      >
+        <div className="lg:col-span-3">
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Nama Gear
+          </label>
           <input
             type="text"
+            placeholder="Contoh: Sony FX30"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Contoh: Sony FX30"
             required
-            className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 bg-stone-50 text-sm focus:bg-white focus:outline-none focus:border-zinc-900 transition"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
           />
         </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-zinc-700 mb-1">Kategori</label>
+        <div className="lg:col-span-2">
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Kategori
+          </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 bg-stone-50 text-sm focus:bg-white focus:outline-none focus:border-zinc-900 transition"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
           >
             <option value="Camera">Camera</option>
             <option value="Lens">Lens</option>
             <option value="Audio">Audio</option>
             <option value="Stabilizer">Stabilizer</option>
-            <option value="Lighting">Lighting</option>
+            <option value="Sneakers">Sneakers</option>
+            <option value="Laptop">Laptop</option>
           </select>
         </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-zinc-700 mb-1">Serial Number</label>
+        <div className="lg:col-span-3">
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Serial Number
+          </label>
           <input
             type="text"
+            placeholder="SN-FX30-004"
             value={serialNumber}
             onChange={(e) => setSerialNumber(e.target.value)}
-            placeholder="SN-FX30-004"
             required
-            className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 bg-stone-50 text-sm focus:bg-white focus:outline-none focus:border-zinc-900 transition"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
           />
         </div>
 
-        <div>
-          <label className="block text-xs font-semibold text-zinc-700 mb-1">Harga (Rp)</label>
+        <div className="lg:col-span-2">
+          <label className="block text-xs font-medium text-slate-600 mb-1">
+            Harga (Rp)
+          </label>
           <input
             type="number"
+            min="0"
+            placeholder="25000000"
             value={price}
             onChange={(e) => setPrice(e.target.value)}
-            placeholder="25000000"
-            min="0"
             required
-            className="w-full px-3.5 py-2 rounded-xl border border-zinc-200 bg-stone-50 text-sm focus:bg-white focus:outline-none focus:border-zinc-900 transition"
+            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
           />
         </div>
 
-        <div className="flex gap-2">
+        <div className="sm:col-span-2 lg:col-span-2 flex gap-2">
           <select
             value={condition}
             onChange={(e) => setCondition(e.target.value)}
-            className="w-full px-3 py-2 rounded-xl border border-zinc-200 bg-stone-50 text-sm focus:bg-white focus:outline-none focus:border-zinc-900 transition"
+            aria-label="Kondisi"
+            className="w-1/2 lg:w-auto rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900"
           >
-            <option value="New">New</option>
             <option value="Mint">Mint</option>
+            <option value="New">New</option>
             <option value="Good">Good</option>
-            <option value="Fair">Fair</option>
+            <option value="Used">Used</option>
           </select>
+
           <button
             type="submit"
-            className="px-4 py-2 rounded-xl bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-700 transition shrink-0 cursor-pointer"
+            className="w-1/2 lg:w-full rounded-xl bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-800 transition cursor-pointer"
           >
             Tambah
           </button>

@@ -1,34 +1,51 @@
-### 1. Ambil semua gear
+### 0A. Register Akun Baru
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "name": "Khosy",
+  "email": "khosy2@gearvault.test",
+  "password": "password123"
+}
+
+### 0B. Login (Salin nilai accessToken dari response)
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "khosy2@gearvault.test",
+  "password": "password123"
+}
+
+### 1A. Ambil semua gear TANPA token (Harus 401 Unauthorized)
 GET http://localhost:3000/gear
 
-### 2. Tambah gear baru
+### 1B. Ambil semua gear DENGAN token (Ganti TOKEN_KAMU)
+GET http://localhost:3000/gear
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYjhhNWFmNS1iODAwLTQwZTItYTU1My03N2U3YzliYzg0ZmIiLCJlbWFpbCI6Imtob3N5QGdlYXJ2YXVsdC50ZXN0IiwiaWF0IjoxNzk3MzU2MTA0LCJleHAiOjE3OTc0NDI1MDR9._06bQQUd5ccmWTYKBP3v5TDdD7stYH9tn3dYiHwNaVk
+
+### 2. Tambah gear baru DENGAN token
 POST http://localhost:3000/gear
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYjhhNWFmNS1iODAwLTQwZTItYTU1My03N2U3YzliYzg0ZmIiLCJlbWFpbCI6Imtob3N5QGdlYXJ2YXVsdC50ZXN0IiwiaWF0IjoxNzk3MzU2MTA0LCJleHAiOjE3OTc0NDI1MDR9._06bQQUd5ccmWTYKBP3v5TDdD7stYH9tn3dYiHwNaVk
 
 {
-  "name": "Shure SM7B",
-  "category": "Audio",
-  "serialNumber": "SN-SM7B-003",
+  "name": "Aputure Amaran 200d S",
+  "category": "Lighting",
+  "serialNumber": "SN-APR-200D-004",
   "condition": "New",
-  "price": 6200000
+  "price": 4500000
 }
 
-### 3. Uji validasi gagal (400 Bad Request)
-POST http://localhost:3000/gear
-Content-Type: application/json
-
-{
-  "name": "",
-  "price": -500
-}
-
-### 4. Update gear ID 1
+### 3. Update gear ID 1 DENGAN token
 PATCH http://localhost:3000/gear/1
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYjhhNWFmNS1iODAwLTQwZTItYTU1My03N2U3YzliYzg0ZmIiLCJlbWFpbCI6Imtob3N5QGdlYXJ2YXVsdC50ZXN0IiwiaWF0IjoxNzk3MzU1NzQzLCJleHAiOjE3OTc0NDIxNDN9.pWaRiCfZ8gp8HRjo6_VNY6zvpBctJhdgtW_v2hLQCr8
 
 {
   "condition": "Used - Very Good"
 }
 
-### 5. Hapus gear ID 2
+### 4. Hapus gear ID 2 DENGAN token
 DELETE http://localhost:3000/gear/2
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYjhhNWFmNS1iODAwLTQwZTItYTU1My03N2U3YzliYzg0ZmIiLCJlbWFpbCI6Imtob3N5QGdlYXJ2YXVsdC50ZXN0IiwiaWF0IjoxNzk3MzU1NzQzLCJleHAiOjE3OTc0NDIxNDN9.pWaRiCfZ8gp8HRjo6_VNY6zvpBctJhdgtW_v2hLQCr8

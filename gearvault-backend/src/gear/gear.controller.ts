@@ -7,19 +7,17 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UseGuards,
 } from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CreateGearDto } from './dto/create-gear.dto';
 import { UpdateGearDto } from './dto/update-gear.dto';
 import { GearService } from './gear.service';
 
+@UseGuards(JwtAuthGuard)
 @Controller('gear')
 export class GearController {
   constructor(private readonly gearService: GearService) {}
-
-  @Post()
-  create(@Body() createGearDto: CreateGearDto) {
-    return this.gearService.create(createGearDto);
-  }
 
   @Get()
   findAll() {
@@ -29,6 +27,11 @@ export class GearController {
   @Get(':id')
   findOne(@Param('id', ParseIntPipe) id: number) {
     return this.gearService.findOne(id);
+  }
+
+  @Post()
+  create(@Body() createGearDto: CreateGearDto) {
+    return this.gearService.create(createGearDto);
   }
 
   @Patch(':id')

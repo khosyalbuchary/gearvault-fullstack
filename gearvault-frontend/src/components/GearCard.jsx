@@ -1,43 +1,52 @@
-export default function GearCard({ gear, onDeleteGear, onToggleStatus }) {
-  const isMint = gear.condition === 'Mint' || gear.condition === 'New';
+export default function GearCard({ gear, onDelete, onToggleCondition }) {
+  const badgeStyle = {
+    Mint: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    New: 'bg-sky-50 text-sky-700 border-sky-200',
+    Good: 'bg-amber-50 text-amber-700 border-amber-200',
+    Used: 'bg-slate-100 text-slate-700 border-slate-200',
+  };
 
   return (
-    <div className="bg-white border border-zinc-200/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+    <article className="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col justify-between gap-4 min-w-0">
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className="px-2.5 py-1 rounded-md bg-zinc-100 text-zinc-700 text-xs font-semibold">
+          <span className="inline-block rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
             {gear.category}
           </span>
+
           <button
             type="button"
-            onClick={() => onToggleStatus(gear)}
+            onClick={() => onToggleCondition(gear)}
             title="Klik untuk ubah kondisi"
-            className={`px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer transition ${
-              isMint
-                ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+            className={`rounded-full border px-2.5 py-0.5 text-xs font-medium transition cursor-pointer shrink-0 ${
+              badgeStyle[gear.condition] || badgeStyle.Used
             }`}
           >
             {gear.condition}
           </button>
         </div>
 
-        <h3 className="text-base font-bold text-zinc-900 leading-snug">{gear.name}</h3>
-        <p className="text-xs text-zinc-500 mt-0.5">SN: {gear.serialNumber}</p>
+        <h3 className="text-base font-semibold text-slate-900 break-words">
+          {gear.name}
+        </h3>
+        <p className="text-xs text-slate-500 mt-1 break-all">
+          SN: {gear.serialNumber}
+        </p>
       </div>
 
-      <div className="pt-3 border-t border-zinc-100 flex items-center justify-between">
-        <span className="text-sm font-bold text-amber-700">
+      <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+        <span className="text-sm sm:text-base font-bold text-amber-700 truncate">
           Rp {Number(gear.price).toLocaleString('id-ID')}
         </span>
+
         <button
           type="button"
-          onClick={() => onDeleteGear(gear.id)}
-          className="px-3 py-1 rounded-lg border border-rose-200 text-rose-600 text-xs font-semibold hover:bg-rose-50 transition cursor-pointer"
+          onClick={() => onDelete(gear.id)}
+          className="rounded-lg border border-rose-200 bg-rose-50/60 px-3 py-1.5 text-xs font-medium text-rose-600 hover:bg-rose-100 transition cursor-pointer shrink-0"
         >
           Hapus
         </button>
       </div>
-    </div>
+    </article>
   );
 }
