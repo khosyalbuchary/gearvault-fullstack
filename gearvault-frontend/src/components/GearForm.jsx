@@ -1,11 +1,20 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
-export default function GearForm({ onAdd }) {
+export default function GearForm({ onAdd, draft }) {
   const [name, setName] = useState('');
   const [category, setCategory] = useState('Camera');
   const [serialNumber, setSerialNumber] = useState('');
   const [price, setPrice] = useState('');
   const [condition, setCondition] = useState('Mint');
+
+  useEffect(() => {
+    if (!draft) return;
+    setName(draft.name || '');
+    setCategory(draft.category || 'Camera');
+    setSerialNumber(draft.serialNumber || '');
+    setPrice(draft.price ? String(draft.price) : '');
+    setCondition(draft.condition || 'Mint');
+  }, [draft]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();

@@ -49,3 +49,15 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYjhhNWFmN
 ### 4. Hapus gear ID 2 DENGAN token
 DELETE http://localhost:3000/gear/2
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIwYjhhNWFmNS1iODAwLTQwZTItYTU1My03N2U3YzliYzg0ZmIiLCJlbWFpbCI6Imtob3N5QGdlYXJ2YXVsdC50ZXN0IiwiaWF0IjoxNzk3MzU1NzQzLCJleHAiOjE3OTc0NDIxNDN9.pWaRiCfZ8gp8HRjo6_VNY6zvpBctJhdgtW_v2hLQCr8
+
+### Tugas 13 - Test 2: Tanpa Token (Harus 401)
+POST http://localhost:3000/ai/parse-gear
+Content-Type: application/json
+
+{
+  "prompt": "Sony FX30 mint harga 26000000"
+}
+### Tugas 13 - Test 4: Prompt Injection (Harus tetap JSON valid)
+POST http://localhost:3000/ai/parse-gear
+Content-Type: application/json
+Authorization: Bearer 

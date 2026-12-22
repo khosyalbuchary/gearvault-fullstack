@@ -1,53 +1,63 @@
 import { useEffect, useState } from 'react';
-import AuthForm from './components/AuthForm';
+import Header from './components/Header';
+import GearSummary from './components/GearSummary';
+import AiDraftBox from './components/AiDraftBox';
 import GearForm from './components/GearForm';
 import GearList from './components/GearList';
-import GearSummary from './components/GearSummary';
-import Header from './components/Header';
 
-const API_URL = 'http://localhost:3000/gear';
+const API_BASE = 'http://localhost:3000';
 
 export default function App() {
-  const [token, setToken] = useState(() => localStorage.getItem('gearvault_token') || '');
+  const [token, setToken] = useState(() => localStorage.getItem('gv_token') || '');
   const [user, setUser] = useState(() => {
-    const saved = localStorage.getItem('gearvault_user');
-    return saved ? JSON.parse(saved) : null;
+    try {
+      const saved = localStorage.getItem('gv_user');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
   });
 
-  const [gears, setGears] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  // State Auth (Login / Register)
+  const [isRegisterMode, setIsRegisterMode] = useState(false);
+  const [authName, setAuthName] = useState('');
+  const [authEmail, setAuthEmail] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authError, setAuthError] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
 
-  const handleLogout = () => {
-    localStorage.removeItem('gearvault_token');
-    localStorage.removeItem('gearvault_user');
-    setToken('');
-    setUser(null);
-    setGears([]);
-    setError('');
-  };
+  // State GearVault & AI Draft
+  const [gears, setGears] = useState([]);
+  const [loadingGears, setLoadingGears] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [aiDraft, setAiDraft] = useState(null);
 
   const fetchGears = async (activeToken = token) => {
     if (!activeToken) return;
+    setLoadingGears(true);
+    setErrorMsg('');
     try {
-      setLoading(true);
-      setError('');
-      const res = await fetch(API_URL, {
+      const res = await fetch(`${API_BASE}/gear`, {
         headers: {
           Authorization: `Bearer ${activeToken}`,
         },
       });
+
       if (res.status === 401) {
         handleLogout();
-        throw new Error('Sesi berakhir atau tidak valid. Silakan login kembali.');
+        return;
       }
-      if (!res.ok) throw new Error('Gagal mengambil data dari server NestJS.');
+
+      if (!res.ok) {
+        throw new Error('Gagal mengambil data gear dari server.');
+      }
+
       const data = await res.json();
-      setGears(data);
+      setGears(Array.isArray(data) ? data : []);
     } catch (err) {
-      setError(err.message);
+      setErrorMsg(err.message || 'Terjadi gangguan jaringan.');
     } finally {
-      setLoading(false);
+      setLoadingGears(false);
     }
   };
 
@@ -57,15 +67,69 @@ export default function App() {
     }
   }, [token]);
 
-  const handleAuthSuccess = (newToken, newUser) => {
-    setToken(newToken);
-    setUser(newUser);
+  const handleAuthSubmit = async (e) => {
+    e.preventDefault();
+    setAuthError('');
+    setAuthLoading(true);
+
+    const endpoint = isRegisterMode ? '/auth/register' : '/auth/login';
+    const body = isRegisterMode
+      ? { name: authName.trim(), email: authEmail.trim(), password: authPassword }
+      : { email: authEmail.trim(), password: authPassword };
+
+    try {
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        setAuthError(
+          Array.isArray(data?.message)
+            ? data.message.join(', ')
+            : data?.message || 'Autentikasi gagal.',
+        );
+        return;
+      }
+
+      if (isRegisterMode) {
+        setIsRegisterMode(false);
+        setAuthPassword('');
+        setAuthError('');
+        alert('Registrasi berhasil! Silakan login.');
+        return;
+      }
+
+      const accessToken = data.accessToken;
+      const loggedUser = data.user || { email: authEmail.trim() };
+
+      localStorage.setItem('gv_token', accessToken);
+      localStorage.setItem('gv_user', JSON.stringify(loggedUser));
+      setToken(accessToken);
+      setUser(loggedUser);
+      setAuthPassword('');
+    } catch {
+      setAuthError('Tidak dapat terhubung ke server backend.');
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('gv_token');
+    localStorage.removeItem('gv_user');
+    setToken('');
+    setUser(null);
+    setGears([]);
+    setAiDraft(null);
   };
 
   const handleAddGear = async (newGear) => {
+    setErrorMsg('');
     try {
-      setError('');
-      const res = await fetch(API_URL, {
+      const res = await fetch(`${API_BASE}/gear`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -73,114 +137,192 @@ export default function App() {
         },
         body: JSON.stringify(newGear),
       });
-      if (res.status === 401) {
-        handleLogout();
-        return;
-      }
+
       const data = await res.json();
       if (!res.ok) {
-        const msg = Array.isArray(data.message)
-          ? data.message.join(', ')
-          : data.message;
-        throw new Error(msg || 'Gagal menambah gear.');
+        setErrorMsg(
+          Array.isArray(data?.message)
+            ? data.message.join(', ')
+            : data?.message || 'Gagal menambahkan gear.',
+        );
+        return;
       }
-      fetchGears();
-    } catch (err) {
-      setError(err.message);
+
+      setGears((prev) => [data, ...prev]);
+      setAiDraft(null);
+    } catch {
+      setErrorMsg('Gagal mengirim data ke backend.');
     }
   };
 
   const handleDeleteGear = async (id) => {
+    setErrorMsg('');
     try {
-      setError('');
-      const res = await fetch(`${API_URL}/${id}`, {
+      const res = await fetch(`${API_BASE}/gear/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,
         },
       });
-      if (res.status === 401) {
-        handleLogout();
+
+      if (!res.ok) {
+        setErrorMsg('Gagal menghapus gear.');
         return;
       }
-      if (!res.ok) throw new Error('Gagal menghapus gear.');
-      fetchGears();
-    } catch (err) {
-      setError(err.message);
+
+      setGears((prev) => prev.filter((item) => item.id !== id));
+    } catch {
+      setErrorMsg('Gagal menghubungi server saat menghapus.');
     }
   };
 
-  const handleToggleCondition = async (gear) => {
-    const nextCondition = gear.condition === 'Mint' ? 'Good' : 'Mint';
-    try {
-      setError('');
-      const res = await fetch(`${API_URL}/${gear.id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({ condition: nextCondition }),
-      });
-      if (res.status === 401) {
-        handleLogout();
-        return;
-      }
-      if (!res.ok) throw new Error('Gagal mengubah kondisi.');
-      fetchGears();
-    } catch (err) {
-      setError(err.message);
-    }
-  };
+  // Halaman Login / Register jika belum punya token
+  if (!token) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col">
+        <Header />
+        <main className="flex-1 flex items-center justify-center px-4 py-10">
+          <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <h2 className="text-lg font-semibold text-slate-900">
+              {isRegisterMode ? 'Daftar Akun GearVault' : 'Masuk ke GearVault'}
+            </h2>
+            <p className="text-xs text-slate-500 mt-1 mb-5">
+              {isRegisterMode
+                ? 'Buat akun baru untuk mengelola koleksi gear pribadi.'
+                : 'Login untuk mengakses endpoint API yang terproteksi JWT.'}
+            </p>
 
-  return (
-    <div className="min-h-screen flex flex-col bg-stone-100 text-zinc-900">
-      <Header subtitle="Kurasi Koleksi Tech Gear — Terhubung ke NestJS API + JWT Auth" />
+            <form onSubmit={handleAuthSubmit} className="space-y-3">
+              {isRegisterMode && (
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                    Nama
+                  </label>
+                  <input
+                    type="text"
+                    value={authName}
+                    onChange={(e) => setAuthName(e.target.value)}
+                    placeholder="Khosy"
+                    required
+                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+                  />
+                </div>
+              )}
 
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
-        {!token ? (
-          <AuthForm onAuthSuccess={handleAuthSuccess} />
-        ) : (
-          <>
-            <div className="flex items-center justify-between bg-white border border-zinc-200 rounded-2xl px-4 py-3 shadow-sm">
-              <div className="text-sm text-zinc-700">
-                Login sebagai <span className="font-semibold text-zinc-900">{user?.name || user?.email}</span>
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  value={authEmail}
+                  onChange={(e) => setAuthEmail(e.target.value)}
+                  placeholder="khosy@gearvault.test"
+                  required
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+                />
               </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-wide text-slate-600 mb-1">
+                  Password
+                </label>
+                <input
+                  type="password"
+                  value={authPassword}
+                  onChange={(e) => setAuthPassword(e.target.value)}
+                  placeholder="Minimal 6 karakter"
+                  required
+                  minLength={6}
+                  className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-slate-900"
+                />
+              </div>
+
+              {authError && (
+                <p className="text-xs text-rose-600 font-medium">{authError}</p>
+              )}
+
+              <button
+                type="submit"
+                disabled={authLoading}
+                className="w-full rounded-xl bg-slate-900 py-2.5 text-sm font-medium text-white hover:bg-slate-800 transition disabled:opacity-60 cursor-pointer"
+              >
+                {authLoading
+                  ? 'Memproses...'
+                  : isRegisterMode
+                    ? 'Register'
+                    : 'Login'}
+              </button>
+            </form>
+
+            <div className="mt-4 pt-4 border-t border-slate-100 text-center">
               <button
                 type="button"
-                onClick={handleLogout}
-                className="px-3.5 py-1.5 rounded-xl bg-zinc-900 text-white text-xs font-semibold hover:bg-zinc-800 transition"
+                onClick={() => {
+                  setIsRegisterMode((prev) => !prev);
+                  setAuthError('');
+                }}
+                className="text-xs text-slate-600 underline hover:text-slate-900 cursor-pointer"
               >
-                Logout
+                {isRegisterMode
+                  ? 'Sudah punya akun? Login di sini'
+                  : 'Belum punya akun? Register di sini'}
               </button>
             </div>
+          </div>
+        </main>
+        <footer className="py-4 text-center text-xs text-slate-400">
+          © 2026 GearVault — React + NestJS + JWT Security + AI
+        </footer>
+      </div>
+    );
+  }
 
-            {error && (
-              <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium">
-                {error}
-              </div>
-            )}
+  // Dashboard Utama setelah login
+  return (
+    <div className="min-h-screen bg-slate-50 flex flex-col">
+      <Header />
 
-            <GearSummary gears={gears} />
-            <GearForm onAddGear={handleAddGear} />
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-5">
+        <div className="bg-white rounded-2xl border border-slate-200/80 px-5 py-3 flex items-center justify-between shadow-sm">
+          <p className="text-sm text-slate-600">
+            Login sebagai{' '}
+            <span className="font-semibold text-slate-900">
+              {user?.name || user?.email || 'User'}
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="rounded-xl bg-slate-900 px-4 py-1.5 text-xs font-medium text-white hover:bg-slate-800 transition cursor-pointer"
+          >
+            Logout
+          </button>
+        </div>
 
-            {loading ? (
-              <p className="text-center text-sm text-zinc-500 py-8">
-                Memuat data dari backend...
-              </p>
-            ) : (
-              <GearList
-                gears={gears}
-                onDeleteGear={handleDeleteGear}
-                onToggleStatus={handleToggleCondition}
-              />
-            )}
-          </>
+        {errorMsg && (
+          <div className="rounded-xl bg-rose-50 border border-rose-200 px-4 py-2.5 text-xs text-rose-700 font-medium">
+            {errorMsg}
+          </div>
+        )}
+
+        <GearSummary items={gears} />
+
+        <AiDraftBox token={token} onApplyDraft={setAiDraft} />
+
+        <GearForm onAdd={handleAddGear} draft={aiDraft} />
+
+        {loadingGears ? (
+          <p className="text-center text-sm text-slate-500 py-8">
+            Memuat koleksi gear...
+          </p>
+        ) : (
+          <GearList items={gears} onDelete={handleDeleteGear} />
         )}
       </main>
 
-      <footer className="bg-white border-t border-zinc-200 py-4 text-center text-xs text-zinc-500">
-        &copy; 2026 GearVault &mdash; React + NestJS + JWT Security
+      <footer className="py-5 text-center text-xs text-slate-400">
+        © 2026 GearVault — React + NestJS + JWT Security + AI
       </footer>
     </div>
   );
