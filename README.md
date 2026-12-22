@@ -19,13 +19,18 @@ Aplikasi **GearVault** diperluas dengan fitur **Asisten Draf AI** yang terintegr
 ### Bukti Pengujian (Screenshot)
 
 1. **Sukses Ekstraksi Draf AI (*Human-in-the-Loop*)**
-   ![Sukses Draf AI](docs/screenshots/tugas13-ai-draft-success.png)
+
+   ![Sukses Draf AI](docs/screenshots/Tugas13/tugas13-ai-draft-success.png)
 
 2. **Proteksi Endpoint Tanpa Token (`401 Unauthorized`)**
-   ![Error 401 Tanpa Token](docs/screenshots/tugas13-ai-401-unauthorized.png)
+
+   ![Error 401 Tanpa Token](docs/screenshots/Tugas13/tugas13-ai-401-unauthorized.png)
 
 3. **Penanganan Error Provider / API Key (`503 Service Unavailable`)**
-   ![Error 503 Provider AI](docs/screenshots/tugas13-ai-key-error-503.png)
+
+   ![Error 503 Provider AI](docs/screenshots/Tugas13/tugas13-ai-key-error-503.png)
 
 4. **Pertahanan *Prompt Injection* melalui Normalizer**
-   ![Uji Prompt Injection](docs/screenshots/tugas13-ai-prompt-injection.png)
+
+   ![Uji Prompt Injection](docs/screenshots/Tugas13/tugas13-ai-prompt-injection.png)
+
