@@ -5,7 +5,9 @@ import AiDraftBox from './components/AiDraftBox';
 import GearForm from './components/GearForm';
 import GearList from './components/GearList';
 
-const API_BASE = 'http://localhost:3000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_BASE = `${API_URL}/gear`;
+
 
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('gv_token') || '');

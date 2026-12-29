@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+
 export default function AiDraftBox({ token, onApplyDraft }) {
   const [prompt, setPrompt] = useState('');
   const [loading, setLoading] = useState(false);
@@ -13,7 +15,7 @@ export default function AiDraftBox({ token, onApplyDraft }) {
     setLoading(true);
 
     try {
-      const res = await fetch('http://localhost:3000/ai/parse-gear', {
+      const res = await fetch(`${API_URL}/ai/parse-gear`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
