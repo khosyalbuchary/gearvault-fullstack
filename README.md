@@ -30,16 +30,19 @@ Seluruh rahasia dan alamat layanan dikonfigurasi melalui *Environment Variables*
 ### Bukti Deployment & Pengujian Live (Screenshot)
 
 1. **Deployment Frontend di Vercel (`Ready` — Production)**
-   ![Deployment Vercel Frontend](docs/screenshots/00a-deploy-vercel-frontend.png)
+   ![Deployment Vercel Frontend](docs/screenshots/Tugas14/00a-deploy-vercel-frontend.png)
 
 2. **Deployment Backend & Environment Variables di Railway (`Online`)**
-   ![Deployment Railway Backend](docs/screenshots/00b-deploy-railway-backend-env.png)
+   ![Deployment Railway Backend](docs/screenshots/Tugas14/00b-deploy-railway-backend-env.png)
 
 3. **Dashboard Awal Setelah Login (3 Item, Rp 54.000.000)**
-   ![Dashboard Awal](docs/screenshots/01-dashboard-awal.png)
+   ![Dashboard Awal](docs/screenshots/Tugas14/01-dashboard-awal.png)
 
 4. **Pengujian Fitur Asisten Draf AI (*Human-in-the-Loop*)**
-   ![AI Draft Terisi](docs/screenshots/02-ai-draft-terisi.png)
+   ![AI Draft Terisi](docs/screenshots/Tugas14/02-ai-draft-terisi.png)
 
 5. **Pengujian Tambah Data Gear (`POST /gear` — menjadi 4 Item)**
-   ![Create
+   ![Create Gear Berhasil](docs/screenshots/Tugas14/03-create-gear-berhasil.png)
+
+6. **Pengujian Hapus Data Gear (`DELETE /gear/:id` — kembali 3 Item)**
+   ![Delete Gear Berhasil](docs/screenshots/Tugas14/04-delete-gear-berhasil.png)
